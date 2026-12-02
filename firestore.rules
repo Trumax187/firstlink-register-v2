@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// FirstLink Register: each signed-in account can read and write only its own
+// register at registers/{uid}/... Nobody else (and no signed-out visitor) can
+// read or change it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /registers/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

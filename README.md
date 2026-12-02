@@ -14,7 +14,7 @@ A clean, independent rebuild of FirstLink's collateral-backed lending register.
 
 ## Stack
 
-React 18, JavaScript modules, esbuild, Node's built-in test runner, and GitHub Pages.
+React 18, JavaScript modules, Firebase (Authentication + Cloud Firestore), esbuild, Node's built-in test runner, and GitHub Pages.
 
 ## Local development
 
@@ -30,9 +30,9 @@ npm test
 npm run build
 ```
 
-## Data and backups
+## Data, sign-in and backups
 
-The current V2 foundation stores data in this browser on this device. It is not cloud-synced. Use Settings & Data to export a JSON backup and restore a V2 backup. Keep backup files secure because they may contain customer personal and financial information.
+When Firebase is configured (see [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)), the owner signs in with email and password and the register syncs across all their devices, with offline support. Without that configuration, the app runs in local-only mode and stores data in this browser on this device. Use Settings & Data to export a JSON backup and restore a V2 backup. Keep backup files secure because they may contain customer personal and financial information.
 
 ## Financial controls in the current foundation
 
