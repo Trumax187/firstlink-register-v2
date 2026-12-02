@@ -377,3 +377,8 @@ test("V1 migration rejects malformed charge and repayment records", () => {
   }};
   assert.throws(()=>migrateV1Backup(backup),/invalid amount or date/);
 });
+
+test("forfeited loans cannot accept repayments", () => {
+  const forfeited = { ...loan(), status:"FORFEITED" };
+  assert.throws(() => recordRepayment(forfeited, { id:"R1", amount:100, on:"2026-12-20", method:"Cash" }), /forfeited/);
+});

@@ -75,6 +75,7 @@ export function createLoan({ customerId, collateralId, principal, mode, value, p
 }
 
 export function recordRepayment(loan, { id, amount, on, method }) {
+  if (loan.status === "FORFEITED") throw new Error("A forfeited loan cannot accept repayments.");
   const value = money(amount);
   const current = totals(loan).balance;
   if (!(value > 0)) throw new Error("Repayment must be greater than zero.");

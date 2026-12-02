@@ -1,11 +1,13 @@
 import { build, context } from "esbuild";
 import { mkdir, copyFile } from "node:fs/promises";
 
+const production = process.env.NODE_ENV === "production";
+
 const config = {
   entryPoints: ["src/main.jsx"],
   bundle: true,
-  minify: process.env.NODE_ENV === "production",
-  sourcemap: true,
+  minify: production,
+  sourcemap: !production,
   outfile: "dist/assets/app.js",
   loader: { ".jsx": "jsx", ".svg": "file" },
   assetNames: "assets/[name]-[hash]",
@@ -15,6 +17,7 @@ const config = {
 async function preparePagesOutput() {
   await mkdir("dist", { recursive: true });
   await copyFile("index.html", "dist/index.html");
+  await copyFile("logo.jpeg", "dist/logo.jpeg");
 }
 
 if (process.argv.includes("--watch")) {
