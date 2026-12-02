@@ -32,6 +32,8 @@ jobs:
         run: npm test
       - name: Build application
         run: npm run build
+        env:
+          NODE_ENV: production
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
