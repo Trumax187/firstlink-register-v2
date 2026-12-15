@@ -1,5 +1,5 @@
 import { build, context } from "esbuild";
-import { mkdir, copyFile } from "node:fs/promises";
+import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
 
 const production = process.env.NODE_ENV === "production";
 
@@ -18,6 +18,14 @@ async function preparePagesOutput() {
   await mkdir("dist", { recursive: true });
   await copyFile("index.html", "dist/index.html");
   await copyFile("logo.jpeg", "dist/logo.jpeg");
+  await copyFile("manifest.webmanifest", "dist/manifest.webmanifest");
+  await mkdir("dist/icons", { recursive: true });
+  for (const icon of ["icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"]) {
+    await copyFile("icons/" + icon, "dist/icons/" + icon);
+  }
+  // A new build ID per build makes installed copies pick up the update.
+  const sw = await readFile("sw.js", "utf8");
+  await writeFile("dist/sw.js", sw.replace("__BUILD_ID__", process.env.GITHUB_SHA || String(Date.now())));
 }
 
 if (process.argv.includes("--watch")) {
