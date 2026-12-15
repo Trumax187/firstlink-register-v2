@@ -7,7 +7,14 @@
 //
 // While this is null the app runs in local-only mode (data saved in this browser),
 // exactly as before cloud sync was added.
-export const firebaseConfig = null;
+export const firebaseConfig = {
+  apiKey: "AIzaSyArLqZwxpIkJBjQIxi4r-0AWEsA7PSgczM",
+  authDomain: "firstlink-register.firebaseapp.com",
+  projectId: "firstlink-register",
+  storageBucket: "firstlink-register.firebasestorage.app",
+  messagingSenderId: "979825255625",
+  appId: "1:979825255625:web:64b6a96a65ee3f7ecc9918"
+};
 
 // Example shape:
 // export const firebaseConfig = {
