@@ -82,3 +82,67 @@
 .alert.upload-offer{display:block}.alert.upload-offer .actions{margin:10px 0 0}.alert.upload-offer button{font-size:12px;border:1px solid transparent}.alert.upload-offer .primary{background:#173a62;color:#fff}.alert.upload-offer .secondary{background:#fff;color:#173a62;border-color:#cbd5e1}
 .auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6f9}.auth-card{width:min(400px,100%);background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:30px;box-shadow:0 18px 60px #10243d1a;text-align:left}.auth-card img{width:64px;height:64px;object-fit:contain;border-radius:10px;display:block;margin-bottom:16px}.auth-card h1{font:800 22px Manrope,sans-serif;color:#142d4e;margin:6px 0 6px}.auth-card p{color:#65758a;font-size:13px;margin:0 0 20px;line-height:1.5}.auth-submit{width:100%;padding:12px;font-size:13px}.auth-submit:disabled{opacity:.7;cursor:wait}.auth-forgot{display:block;margin:14px auto 0;color:#173a62}
 @media(max-width:700px){.sync-chip{font-size:10px;padding:5px 8px}}
+
+/* ---------- Polish: depth, motion that answers her actions ---------- */
+:root{--navy:#142d4e;--navy-2:#1c3f6b;--gold:#c08a22;--gold-soft:#e7c47a;--ease:cubic-bezier(.2,.8,.2,1);--lift:0 1px 2px #10243d0f,0 8px 24px -10px #10243d2e;--lift-high:0 2px 4px #10243d12,0 18px 40px -14px #10243d47}
+
+/* Dashboard header band: the one bold element. Figures float over its edge. */
+.welcome.hero{position:relative;overflow:hidden;align-items:flex-end;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:18px;padding:30px 32px 64px;margin-bottom:0;box-shadow:var(--lift)}
+.welcome.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;border:1px solid #e7c47a33;box-shadow:0 0 0 46px #e7c47a0d,0 0 0 92px #e7c47a08;pointer-events:none}
+.welcome.hero>div{position:relative;z-index:1}
+.welcome.hero h2{color:#fff;font-size:30px;letter-spacing:-.01em;margin:4px 0 6px}
+.welcome.hero p{color:#c9d6e6;margin:0}
+.welcome.hero .hero-date{color:var(--gold-soft);font-weight:600;font-size:13px;margin:0}
+.primary.hero-action{position:relative;z-index:1;background:var(--gold);color:#fff;box-shadow:0 8px 20px -8px #0009}
+.primary.hero-action:hover{background:#d09a30}
+.metrics.floating{position:relative;z-index:2;margin:-38px 20px 26px}
+.metrics.floating .metric{box-shadow:var(--lift-high);border-color:#e6ebf1}
+
+/* Cards and panels: soft depth, lift when she hovers or taps */
+.metric,.panel{box-shadow:var(--lift);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.metric:hover{transform:translateY(-3px);box-shadow:var(--lift-high)}
+.metric strong{font-variant-numeric:tabular-nums}
+
+/* Buttons: lift on hover, press down on click */
+button{transition:transform .15s var(--ease),box-shadow .2s var(--ease),background-color .2s,color .2s,border-color .2s}
+.primary,.secondary,.danger-button{box-shadow:0 1px 2px #10243d14}
+.primary:hover,.secondary:hover,.danger-button:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px #10243d59}
+.primary:active,.secondary:active,.danger-button:active,.nav:active,.mobile-nav button:active,.close:active{transform:translateY(0) scale(.97);box-shadow:0 1px 2px #10243d14}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Lists: rows slide slightly and show a gold edge on hover */
+.loan-row,.record{transition:background-color .2s,box-shadow .2s var(--ease),padding-left .2s var(--ease)}
+.loan-row:hover,.customer-open:hover{background:#f8fafc;box-shadow:inset 3px 0 0 var(--gold)}
+
+/* Sidebar navigation */
+.nav{transition:background-color .2s,color .2s,transform .15s var(--ease)}
+.nav:hover{transform:translateX(3px)}
+.nav.active{box-shadow:0 8px 20px -10px #c08a22cc}
+
+/* Opening things: modals rise and settle, the detail panel glides in */
+.detail-backdrop,.modal-backdrop{animation:fadeIn .22s ease both;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{animation:floatIn .32s var(--ease) both;box-shadow:0 30px 80px -20px #10243d66}
+.detail{animation:slideIn .34s var(--ease) both}
+.alert{animation:dropIn .3s var(--ease) both}
+.view{animation:viewIn .32s var(--ease) backwards}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes slideIn{from{opacity:.6;transform:translateX(40px)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+
+/* Saving indicator breathes while changes upload */
+.sync-chip.syncing:before{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+@media(max-width:700px){
+  .welcome.hero{padding:22px 20px 56px;border-radius:16px;flex-direction:column;align-items:flex-start;gap:14px}
+  .welcome.hero h2{font-size:23px}
+  .welcome.hero:after{width:200px;height:200px;right:-70px;top:-80px}
+  .metrics.floating{margin:-38px 10px 20px}
+  .mobile-nav{box-shadow:0 -8px 24px -12px #10243d33}
+  .mobile-nav button{transition:color .2s,transform .15s var(--ease)}
+  .detail{animation-name:rise}
+  @keyframes rise{from{opacity:.6;transform:translateY(40px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
