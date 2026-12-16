@@ -146,3 +146,35 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   @keyframes rise{from{opacity:.6;transform:translateY(40px)}}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* WhatsApp reminders */
+.wa-button{display:inline-flex;align-items:center;gap:7px;background:#1f9d55;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;font-size:12px;box-shadow:0 1px 2px #10243d14}
+.wa-button:hover{background:#188548;transform:translateY(-1px);box-shadow:0 8px 18px -8px #1f9d55aa}
+.wa-button:active{transform:scale(.97)}
+.remind-row{gap:12px}
+.remind-open{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0;color:inherit;display:flex;flex-direction:column;gap:3px}
+.remind-open b{font-size:14px}
+.remind-open small{color:#65758a}
+.remind-row .loan-right{display:flex;align-items:center;gap:12px}
+.detail .actions .wa-button{padding:10px 14px}
+
+/* PIN lock screen */
+.lock-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#142d4e,#1c3f6b)}
+.lock-card{width:min(340px,100%);text-align:center;color:#fff}
+.lock-card img{width:64px;height:64px;border-radius:14px;background:#fff;object-fit:contain;margin:0 auto 18px;display:block;box-shadow:0 10px 30px -10px #0008}
+.lock-card h1{font:800 22px Manrope,sans-serif;margin:0 0 6px}
+.lock-card p{color:#c9d6e6;font-size:13px;margin:0 0 24px;line-height:1.5}
+.pin-dots{display:flex;justify-content:center;gap:16px;margin-bottom:14px}
+.pin-dots span{width:14px;height:14px;border-radius:50%;border:2px solid #e7c47a;transition:background-color .15s,transform .15s}
+.pin-dots span.filled{background:#e7c47a;transform:scale(1.1)}
+.pin-dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lock-message{color:#ffd8a8;font-size:12px;min-height:16px;margin-bottom:6px}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin-top:18px}
+.key{width:72px;height:72px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff14;color:#fff;font:700 24px Manrope,sans-serif}
+.key:hover{background:#ffffff26}
+.key:active{transform:scale(.92);background:#e7c47a55}
+.key:disabled{opacity:.4}
+.key-del{font-size:20px;background:transparent;border-color:transparent}
+.lock-forgot{margin-top:22px;color:#e7c47a}
+@media(max-width:700px){.remind-row .loan-right{gap:8px}.wa-button span{display:none}.wa-button{padding:9px}}

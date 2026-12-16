@@ -74,13 +74,15 @@ export function createLoan({ customerId, collateralId, principal, mode, value, p
   };
 }
 
-export function recordRepayment(loan, { id, amount, on, method }) {
+export function recordRepayment(loan, { id, amount, on, method, reference }) {
   if (loan.status === "FORFEITED") throw new Error("A forfeited loan cannot accept repayments.");
   const value = money(amount);
   const current = totals(loan).balance;
   if (!(value > 0)) throw new Error("Repayment must be greater than zero.");
   if (value > current) throw new Error("Repayment cannot exceed the outstanding balance.");
-  return { ...loan, repayments: [...(loan.repayments || []), { id, amount: value, on, method, status: "POSTED" }] };
+  const ref = String(reference || "").trim();
+  const repayment = { id, amount: value, on, method, status: "POSTED", ...(ref ? { reference: ref } : {}) };
+  return { ...loan, repayments: [...(loan.repayments || []), repayment] };
 }
 
 export function reverseRepayment(loan, repaymentId, { reversalId, on, reason }) {
@@ -127,7 +129,7 @@ export function buildCashbookRows(db) {
       rows.push({
         id: repayment.id, date: repayment.on,
         type: repayment.status === "REVERSED" ? "Repayment (later reversed)" : "Repayment",
-        customer, description: repayment.method || "Payment", cashOut: 0,
+        customer, description: (repayment.method || "Payment") + (repayment.reference ? " · Ref " + repayment.reference : ""), cashOut: 0,
         cashIn: money(repayment.amount),
         interest: money(repayment.status === "REVERSED" ? (reversalEvent?.interest ?? 0) : (allocation?.interest ?? 0)),
         principal: money(repayment.status === "REVERSED" ? (reversalEvent?.principal ?? 0) : (allocation?.principal ?? repayment.amount))
