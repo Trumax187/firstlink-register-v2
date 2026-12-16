@@ -3,6 +3,7 @@ import App from "../App.jsx";
 import { DEFAULT_LENDING_POLICY } from "../domain/policies.js";
 import { watchUser, signIn, signOutUser, resetPassword, friendlyAuthError, subscribeRegister, writeRegisterChanges } from "./firebase.js";
 import { isRegisterEmpty, countRecords } from "./sync.js";
+import { clearPin } from "../security/pin.js";
 
 const LOCAL_KEY = "firstlink.register.v2";
 const UPLOADED_KEY = "firstlink.register.v2.uploadedTo";
@@ -67,6 +68,7 @@ function SyncedApp({ user }) {
     signOut: async () => {
       if (state.pending && !window.confirm("Some changes have not reached the cloud yet. Signing out now will lose them. Sign out anyway?")) return;
       await signOutUser();
+      clearPin();
       location.reload();
     },
     localCopy: localCopy && cloudEmpty ? { counts: countRecords(localCopy) } : null,
