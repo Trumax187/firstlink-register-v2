@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useInstall } from "./install.js";
+import { useBackButton } from "./navigation.js";
 import { createLoan, totals, loanStatus, recordRepayment, reverseRepayment, renewLoan, daysLate, allocateRepayments, buildCashbookRows, FORFEIT_GRACE_DAYS } from "./domain/loans.js";
 import { buildExportDatasets, buildReportSummary, buildPeriodReport, buildPeriodExport, reconcileRegister, toCsv } from "./domain/reports.js";
 import { DEFAULT_LENDING_POLICY, normalizeLendingPolicy, validateLendingPolicy } from "./domain/policies.js";
@@ -93,6 +94,9 @@ export default function App({ cloud = null }) {
     setForm(kind);
   };
   const finish = () => { setForm(""); setDraft({}); };
+  useBackButton({ tab, loan: selectedLoan, customer: selectedCustomer, form }, screen => {
+    setTab(screen.tab); setSelectedLoan(screen.loan); setSelectedCustomer(screen.customer); setForm(""); setDraft({});
+  });
 
 
   function printPage(title, content) {
