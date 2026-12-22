@@ -5,7 +5,8 @@ import {
 } from "firebase/auth";
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, writeBatch, terminate, clearIndexedDbPersistence
+  collection, doc, onSnapshot, writeBatch, terminate, clearIndexedDbPersistence,
+  setDoc, deleteDoc, getDoc, getDocFromCache
 } from "firebase/firestore";
 import { firebaseConfig } from "./config.js";
 import { COLLECTIONS, diffRegister, assembleRegister, chunk } from "./sync.js";
@@ -126,4 +127,24 @@ export function writeRegisterChanges(uid, prev, next, seqOf) {
     group.forEach(op => op(batch));
     return batch.commit();
   }));
+}
+
+// Full-size collateral photos: registers/{uid}/photos/{photoId}. They are not
+// part of the live subscription, so opening the app doesn't download them all.
+const photoDoc = (uid, id) => doc(cloud().firestore, "registers", uid, "photos", id);
+export const savePhoto = (uid, { id, collateralId, addedAt, data }) => setDoc(photoDoc(uid, id), { id, collateralId, addedAt, data });
+export const deletePhoto = (uid, id) => deleteDoc(photoDoc(uid, id));
+
+export async function loadPhoto(uid, id, timeoutMs = 15000) {
+  const ref = photoDoc(uid, id);
+  // A saved photo never changes, so a copy already on this device is enough.
+  try { const saved = await getDocFromCache(ref); if (saved.exists()) return saved.data(); } catch {}
+  let timer;
+  const snap = await Promise.race([
+    getDoc(ref).catch(() => null),
+    new Promise(resolve => { timer = setTimeout(() => resolve(null), timeoutMs); })
+  ]).finally(() => clearTimeout(timer));
+  if (!snap) throw new Error("Connect to the internet to see the full photo.");
+  if (!snap.exists()) throw new Error("The full photo is not in the cloud yet. If it was taken on another device, open FirstLink there with internet so it can upload.");
+  return snap.data();
 }

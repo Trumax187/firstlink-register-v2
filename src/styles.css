@@ -178,3 +178,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .key-del{font-size:20px;background:transparent;border-color:transparent}
 .lock-forgot{margin-top:22px;color:#e7c47a}
 @media(max-width:700px){.remind-row .loan-right{gap:8px}.wa-button span{display:none}.wa-button{padding:9px}}
+
+/* Collateral photos */
+.asset-open{display:flex;align-items:center;gap:12px}
+.asset-open img,.no-photo{width:52px;height:52px;flex:none;border-radius:8px;object-fit:cover;background:#edf1f5}
+.no-photo{display:grid;place-items:center;text-align:center;font-size:10px;line-height:1.2;color:#5c6d82}
+.photo-section{margin:22px 0}
+.photo-section p{color:#65758a;font-size:13px;margin:0 0 10px}
+.photo-strip{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.photo-tile{position:relative}
+.photo-tile img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid #dbe2ea}
+.photo-tile>button:not(.photo-remove){border:0;background:none;padding:0;border-radius:8px}
+.photo-remove{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#9c2f2f;color:#fff;font-size:16px;line-height:1;padding:0}
+.photo-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.photo-buttons .file-button{min-height:42px}
+.photo-buttons .file-button:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.photo-buttons .file-button input{height:100%;padding:0}
+.photo-buttons .is-busy{opacity:.65;cursor:wait}
+.photo-picker small.negative{display:block;margin-top:8px;font-size:12px}
+.photo-viewer{position:fixed;inset:0;z-index:20;background:#0b1a2ef2;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;animation:fadeIn .2s ease both}
+.photo-viewer-bar{width:min(1000px,100%);display:flex;align-items:center;gap:8px}
+.photo-viewer-bar>div{flex:1;min-width:0}
+.photo-viewer-bar small{display:block;color:#c9d6e6;font-size:12px;margin-top:3px}
+.photo-viewer>img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.photo-viewer>img.loading{filter:blur(6px);width:min(420px,80%)}
+.photo-viewer>p{margin:0;font-size:14px;text-align:center}

@@ -34,6 +34,6 @@ The config values identify the project and are safe to keep in the repository. T
 - Keep exporting a JSON backup from **Settings & Data** now and then as an extra safeguard.
 
 ## How the data is stored
-`registers/{ownerUid}/customers|collateral|loans|events/{recordId}`, one document per record, plus `registers/{ownerUid}/meta/settings`. Each record document carries a `_seq` field that keeps the original list order.
+`registers/{ownerUid}/customers|collateral|loans|events/{recordId}`, one document per record, full-size collateral photos in `registers/{ownerUid}/photos/{photoId}`, plus `registers/{ownerUid}/meta/settings`. The same security rules cover all of them. Each record document carries a `_seq` field that keeps the original list order.
 
 Signing out removes the offline copy from that device. If some changes have not uploaded yet, the app warns before signing out.
