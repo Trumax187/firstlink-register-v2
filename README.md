@@ -2,6 +2,16 @@
 
 A clean, independent rebuild of FirstLink's collateral-backed lending register.
 
+**Live app:** <https://trumax187.github.io/firstlink-register-v2/>
+
+| Document | For |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) | Running the business with the app |
+| [Developer guide](docs/DEVELOPER_GUIDE.md) | Maintaining, changing or taking over the code |
+| [Cloud setup](docs/CLOUD_SETUP.md) | Creating the Firebase project |
+| [Reports and reconciliation](docs/FINANCIAL_REPORTS_AND_RECONCILIATION.md) | What the figures mean |
+| [Change history](CHANGELOG.md) | What changed and when |
+
 ## Principles
 
 - The original `firstlink-register` repository and its live data remain untouched.
@@ -50,6 +60,6 @@ When Firebase is configured (see [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)), th
 
 The GitHub Actions workflow runs tests and builds the site, then deploys to GitHub Pages. In repository Settings → Pages, set the build and deployment source to **GitHub Actions** if it is not already selected.
 
-## Important limitation
+## Current limits
 
-This is an early working foundation, not yet a production-ready financial register. Before real records are entered, complete and verify the remaining V1 workflow parity, printable documents, CSV exports, full cashbook reconciliation including opening balances, transfers and owner movements, configurable policies, migration tooling, and browser/device recovery tests. Do not use real customer data in development builds.
+The app is live, but it is not a full accounting system. See [Known limits](docs/DEVELOPER_GUIDE.md#known-limits). Don't use real customer data in development.

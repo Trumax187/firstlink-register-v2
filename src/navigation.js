@@ -2,13 +2,15 @@ import { useEffect, useRef } from "react";
 
 // Makes the phone's Back button (and the browser's back/forward) move through
 // the app's own screens — open loan → list → previous tab — instead of
-// closing the app. A "screen" is { tab, loan, customer, form }.
+// closing the app. A "screen" is
+// { tab, loan, customer, asset, photo, form }.
 
-export const HOME = { tab: "dashboard", loan: null, customer: null, form: "" };
+export const HOME = { tab: "dashboard", loan: null, customer: null, asset: null, photo: null, form: "" };
 
 export const sameScreen = (a, b) => Boolean(a && b) &&
   a.tab === b.tab && (a.loan ?? null) === (b.loan ?? null) &&
-  (a.customer ?? null) === (b.customer ?? null) && (a.form || "") === (b.form || "");
+  (a.customer ?? null) === (b.customer ?? null) &&
+  (a.asset ?? null) === (b.asset ?? null) && (a.photo ?? null) === (b.photo ?? null) && (a.form || "") === (b.form || "");
 
 // Decide how a change of screen should be recorded in browser history.
 // entry = current history entry { screen, prev }.
@@ -52,5 +54,5 @@ export function useBackButton(screen, restore) {
     if (action === "back") history.back();
     else if (action === "replace") history.replaceState({ screen, prev: entry?.prev ?? null }, "");
     else if (action === "push") history.pushState({ screen, prev: entry?.screen ?? null }, "");
-  }, [screen.tab, screen.loan, screen.customer, screen.form]);
+  }, [screen.tab, screen.loan, screen.customer, screen.asset, screen.photo, screen.form]);
 }

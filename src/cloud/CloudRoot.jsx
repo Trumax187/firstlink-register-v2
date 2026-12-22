@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import App from "../App.jsx";
 import { DEFAULT_LENDING_POLICY } from "../domain/policies.js";
-import { watchUser, signIn, signOutUser, resetPassword, friendlyAuthError, subscribeRegister, writeRegisterChanges } from "./firebase.js";
+import { watchUser, signIn, signOutUser, resetPassword, friendlyAuthError, subscribeRegister, writeRegisterChanges, savePhoto, deletePhoto, loadPhoto } from "./firebase.js";
 import { isRegisterEmpty, countRecords } from "./sync.js";
 import { clearPin } from "../security/pin.js";
 
@@ -29,6 +29,7 @@ function SyncedApp({ user }) {
   const [online, setOnline] = useState(() => navigator.onLine);
   const [error, setError] = useState("");
   const [localCopy, setLocalCopy] = useState(() => localStorage.getItem(UPLOADED_KEY) === user.uid ? null : readLocalRegister());
+  const [photosPending, setPhotosPending] = useState(0);
   const sub = useRef(null);
 
   useEffect(() => {
@@ -57,7 +58,17 @@ function SyncedApp({ user }) {
     return true;
   };
 
-  const status = !online ? "offline" : state.pending ? "syncing" : "synced";
+  // Photo uploads are tracked separately because photos are not part of the
+  // live subscription. They queue offline like everything else.
+  const track = (promise, onError) => {
+    setPhotosPending(n => n + 1);
+    promise.catch(e => onError?.(e?.code === "resource-exhausted"
+      ? "The free cloud allowance for today is used up. Photos will not upload until it resets."
+      : "A photo could not be saved to the cloud. " + (e?.message || "")))
+      .finally(() => setPhotosPending(n => n - 1));
+  };
+  const pending = state.pending || photosPending > 0;
+  const status = !online ? "offline" : pending ? "syncing" : "synced";
   const cloudEmpty = isRegisterEmpty(state.db);
 
   const cloud = {
@@ -65,8 +76,13 @@ function SyncedApp({ user }) {
     commit,
     email: user.email,
     status,
+    photos: {
+      save: (photo, onError) => track(savePhoto(user.uid, photo), onError),
+      remove: (id, onError) => track(deletePhoto(user.uid, id), onError),
+      load: id => loadPhoto(user.uid, id)
+    },
     signOut: async () => {
-      if (state.pending && !window.confirm("Some changes have not reached the cloud yet. Signing out now will lose them. Sign out anyway?")) return;
+      if (pending && !window.confirm("Some changes have not reached the cloud yet. Signing out now will lose them. Sign out anyway?")) return;
       await signOutUser();
       clearPin();
       location.reload();
